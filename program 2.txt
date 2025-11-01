@@ -1,0 +1,30 @@
+public class TrafficSignal {
+    public static void main(String[] args) {
+        String[] signals = {"RED", "GREEN", "YELLOW"};
+        int[] durations = {5000, 4000, 2000}; // milliseconds for each signal
+
+        System.out.println("🚦 Traffic Signal Simulation Started 🚦");
+
+        while (true) {
+            for (int i = 0; i < signals.length; i++) {
+                switch (signals[i]) {
+                    case "RED":
+                        System.out.println("\n🔴 RED LIGHT - STOP");
+                        break;
+                    case "GREEN":
+                        System.out.println("\n🟢 GREEN LIGHT - GO");
+                        break;
+                    case "YELLOW":
+                        System.out.println("\n🟡 YELLOW LIGHT - WAIT");
+                        break;
+                }
+
+                try {
+                    Thread.sleep(durations[i]); // wait before next signal
+                } catch (InterruptedException e) {
+                    System.out.println("Signal interrupted: " + e.getMessage());
+                }
+            }
+        }
+    }
+}
